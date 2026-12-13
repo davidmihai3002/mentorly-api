@@ -1,6 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { getMonthlyDiscountPercent } from '../common/index.js';
+import {
+  getMonthlyDiscountPercent,
+  type PageQueryDto,
+} from '../common/index.js';
 import { EnrolmentsService } from '../enrolments/index.js';
 import { FilesService } from '../files/index.js';
 import type {
@@ -11,7 +14,6 @@ import type {
   MentorProfileSocialLinkDto,
   MentorReviewItemDto,
   MentorReviewsResponseDto,
-  PageQueryDto,
 } from './dto/index.js';
 import { createSearchableMentorsQuery } from './searchable-mentors.query.js';
 import { toHighlightLists } from './utils/index.js';
