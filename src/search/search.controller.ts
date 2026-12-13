@@ -1,4 +1,11 @@
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import {
   CurrentUser,
   JwtAuthGuard,
@@ -9,14 +16,21 @@ import {
 import { USER_ROLE } from '../users/index.js';
 import {
   MentorSearchQueryDto,
+  PageQueryDto,
+  type MentorProfileResponseDto,
+  type MentorReviewsResponseDto,
   type MentorSearchItemDto,
   type MentorSearchResponseDto,
 } from './dto/index.js';
+import { MentorProfileService } from './mentor-profile.service.js';
 import { SearchService } from './search.service.js';
 
 @Controller('mentors')
 export class SearchController {
-  constructor(private readonly searchService: SearchService) {}
+  constructor(
+    private readonly searchService: SearchService,
+    private readonly mentorProfileService: MentorProfileService,
+  ) {}
 
   @Get()
   async searchMentors(
@@ -36,5 +50,26 @@ export class SearchController {
       currentUser.id,
     );
     return recommendedMentors;
+  }
+
+  @Get(':mentorId')
+  async getMentorProfile(
+    @Param('mentorId', ParseUUIDPipe) mentorId: string,
+  ): Promise<MentorProfileResponseDto> {
+    const mentorProfile =
+      await this.mentorProfileService.getMentorProfile(mentorId);
+    return mentorProfile;
+  }
+
+  @Get(':mentorId/reviews')
+  async findMentorReviews(
+    @Param('mentorId', ParseUUIDPipe) mentorId: string,
+    @Query() query: PageQueryDto,
+  ): Promise<MentorReviewsResponseDto> {
+    const mentorReviews = await this.mentorProfileService.findMentorReviews(
+      mentorId,
+      query,
+    );
+    return mentorReviews;
   }
 }
