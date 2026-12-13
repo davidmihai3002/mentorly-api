@@ -5,13 +5,13 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { getMonthlyDiscountPercent } from '../common/index.js';
 import type {
   MentorshipDetailsDto,
   MentorshipPricesDto,
   MentorshipResponseDto,
 } from './dto/index.js';
 import { AvailabilitySlot, Mentorship } from './entities/index.js';
-import { getMonthlyDiscountPercent } from './utils/index.js';
 
 const MENTORSHIP_NOT_FOUND_MESSAGE = 'Mentorship not found.';
 const MENTORSHIP_NOT_PUBLISHABLE_MESSAGE =

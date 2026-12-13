@@ -7,12 +7,12 @@ import {
 import { POSTGRES_INTEGER_MAX } from '../common/index.js';
 import { ENROLMENT_STATUS } from '../enrolments/index.js';
 import { FilesService } from '../files/index.js';
-import { MENTOR_PROFILE_STATUS } from '../profiles/index.js';
 import type {
   MentorSearchItemDto,
   MentorSearchQueryDto,
   MentorSearchResponseDto,
 } from './dto/index.js';
+import { createSearchableMentorsQuery } from './searchable-mentors.query.js';
 
 const RECOMMENDED_MENTORS_LIMIT = 3;
 const MIN_PRICE_BANI = 0;
@@ -136,24 +136,6 @@ export class SearchService {
     return menteeDomainId;
   }
 
-  private createSearchableMentorsQuery(): SelectQueryBuilder<ObjectLiteral> {
-    const searchableMentorsQuery = this.dataSource
-      .createQueryBuilder()
-      .from('mentor_profiles', 'profile')
-      .innerJoin('users', 'account', 'account.id = profile.user_id')
-      .innerJoin(
-        'mentorships',
-        'mentorship',
-        'mentorship.mentor_id = profile.user_id',
-      )
-      .where('profile.status = :approvedStatus', {
-        approvedStatus: MENTOR_PROFILE_STATUS.APPROVED,
-      })
-      .andWhere('account.deleted_at IS NULL')
-      .andWhere('mentorship.published_at IS NOT NULL');
-    return searchableMentorsQuery;
-  }
-
   private addSearchFilters(
     mentorsQuery: SelectQueryBuilder<ObjectLiteral>,
     filters: MentorSearchFilters,
@@ -207,7 +189,9 @@ export class SearchService {
   private async countSearchableMentors(
     filters: MentorSearchFilters,
   ): Promise<number> {
-    const searchableMentorsQuery = this.createSearchableMentorsQuery();
+    const searchableMentorsQuery = createSearchableMentorsQuery(
+      this.dataSource,
+    );
     const countRow = await this.addSearchFilters(
       searchableMentorsQuery,
       filters,
@@ -243,7 +227,7 @@ export class SearchService {
   }
 
   private createMentorCardsQuery(): SelectQueryBuilder<ObjectLiteral> {
-    const mentorCardsQuery = this.createSearchableMentorsQuery()
+    const mentorCardsQuery = createSearchableMentorsQuery(this.dataSource)
       .leftJoin('domains', 'domain', 'domain.id = profile.domain_id')
       .leftJoin(
         'mentor_rating_stats',

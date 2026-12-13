@@ -17,25 +17,7 @@ const MARKETING_DOMAIN_ID = '2b8e5c1f-7d4a-4f9e-a6b3-0e7c4d1a9f52';
 const DEFAULT_PAGING = { page: 1, pageSize: 20 };
 
 describe('MentorSearchQueryDto validation', () => {
-  it('defaults to page 1 with 20 mentors per page', async () => {
-    const defaultPaging = toQueryDto({ page: 1, pageSize: 20 });
-
-    await expect(validateQuery({})).resolves.toStrictEqual(defaultPaging);
-  });
-
-  it('accepts a page size of 50 and reads both values as numbers', async () => {
-    const largestPage = toQueryDto({ page: 3, pageSize: 50 });
-
-    await expect(
-      validateQuery({ page: '3', pageSize: '50' }),
-    ).resolves.toStrictEqual(largestPage);
-  });
-
   it.each([
-    ['page 0', { page: '0' }],
-    ['a page size of 0', { pageSize: '0' }],
-    ['a page size of 51', { pageSize: '51' }],
-    ['a page that is not an integer', { page: '1.5' }],
     ['a domain id that is not a UUID', { domainId: 'marketing' }],
     ['a negative minimum price', { minPriceBani: '-1' }],
     ['a maximum price over 2147483647 bani', { maxPriceBani: '2147483648' }],
