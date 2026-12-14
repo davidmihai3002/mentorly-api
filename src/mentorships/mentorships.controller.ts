@@ -17,17 +17,23 @@ import {
 } from '../auth/index.js';
 import { USER_ROLE } from '../users/index.js';
 import {
+  MentorshipApplicationQuestionsDto,
   MentorshipDetailsDto,
   MentorshipPricesDto,
+  type MentorshipApplicationQuestionsResponseDto,
   type MentorshipResponseDto,
 } from './dto/index.js';
+import { MentorshipQuestionsService } from './mentorship-questions.service.js';
 import { MentorshipsService } from './mentorships.service.js';
 
 @Controller('mentorship')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles([USER_ROLE.MENTOR])
 export class MentorshipsController {
-  constructor(private readonly mentorshipsService: MentorshipsService) {}
+  constructor(
+    private readonly mentorshipsService: MentorshipsService,
+    private readonly mentorshipQuestionsService: MentorshipQuestionsService,
+  ) {}
 
   @Get()
   async getMentorship(
@@ -77,5 +83,28 @@ export class MentorshipsController {
     @CurrentUser() currentUser: AuthenticatedUser,
   ): Promise<void> {
     await this.mentorshipsService.unpublishMentorship(currentUser.id);
+  }
+
+  @Get('application-questions')
+  async getApplicationQuestions(
+    @CurrentUser() currentUser: AuthenticatedUser,
+  ): Promise<MentorshipApplicationQuestionsResponseDto> {
+    const applicationQuestions =
+      await this.mentorshipQuestionsService.getApplicationQuestions(
+        currentUser.id,
+      );
+    return applicationQuestions;
+  }
+
+  @Put('application-questions')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async saveApplicationQuestions(
+    @CurrentUser() currentUser: AuthenticatedUser,
+    @Body() applicationQuestions: MentorshipApplicationQuestionsDto,
+  ): Promise<void> {
+    await this.mentorshipQuestionsService.saveApplicationQuestions(
+      currentUser.id,
+      applicationQuestions,
+    );
   }
 }
