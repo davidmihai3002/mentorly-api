@@ -8,8 +8,11 @@ import {
   Max,
   Min,
 } from 'class-validator';
-import { POSTGRES_INTEGER_MAX, parseBooleanText } from '../../common/index.js';
-import { PageQueryDto } from './page-query.dto.js';
+import {
+  POSTGRES_INTEGER_MAX,
+  PageQueryDto,
+  parseBooleanText,
+} from '../../common/index.js';
 
 const MIN_PRICE_FILTER_BANI = 0;
 const MIN_REVIEW_RATING = 1;

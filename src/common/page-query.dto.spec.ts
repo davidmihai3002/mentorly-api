@@ -1,6 +1,6 @@
 import { BadRequestException, type ArgumentMetadata } from '@nestjs/common';
-import { createValidationPipe } from '../../common/index.js';
 import { PageQueryDto } from './page-query.dto.js';
+import { createValidationPipe } from './validation.pipe.js';
 
 const queryMetadata: ArgumentMetadata = {
   type: 'query',

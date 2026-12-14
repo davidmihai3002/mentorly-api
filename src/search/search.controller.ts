@@ -13,10 +13,10 @@ import {
   RolesGuard,
   type AuthenticatedUser,
 } from '../auth/index.js';
+import { PageQueryDto } from '../common/index.js';
 import { USER_ROLE } from '../users/index.js';
 import {
   MentorSearchQueryDto,
-  PageQueryDto,
   type MentorProfileResponseDto,
   type MentorReviewsResponseDto,
   type MentorSearchItemDto,

@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import { IsInt, Max, Min } from 'class-validator';
-import { POSTGRES_INTEGER_MAX } from '../../common/index.js';
+import { POSTGRES_INTEGER_MAX } from './postgres-limits.js';
 
 const FIRST_PAGE = 1;
 const MIN_PAGE_SIZE = 1;
